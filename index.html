@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>TaskFlow Pro — DBMS Project</title>
+	<link rel="stylesheet" href="css/style.css?v=2">
+	<link rel="stylesheet" href="css/auth.css?v=1">
+</head>
+<body>
+	<main class="app-shell">
+		<header class="app-header">
+			<div class="brand">
+				<h1>TaskFlow<span class="brand-dot">.</span></h1>
+				<p class="subtitle">Manage your productivity with style.</p>
+			</div>
+			<div class="controls">
+				<span id="userChip" class="user-chip" hidden>Hi, <strong id="userName"></strong></span>
+				<button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">☼</button>
+				<button id="addTaskBtn" class="primary">＋ New Task</button>
+				<button id="logoutBtn" class="ghost-btn">Log Out</button>
+			</div>
+		</header>
+
+		<section class="dashboard-grid">
+			<div class="card metric-card">
+				<p class="card-label">Task Overview</p>
+				<div class="metric-row">
+					<span id="taskTotal" class="metric-value">0</span>
+					<span class="metric-caption">Total Tasks</span>
+				</div>
+			</div>
+			<div class="card progress-card">
+				<p class="card-label">Completion Rate</p>
+				<div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+				<p id="progressText" class="progress-text">You've completed <strong>0%</strong> of your tasks.</p>
+			</div>
+		</section>
+
+		<section class="toolbar card">
+			<div class="search-wrap">
+				<span class="search-icon">⌕</span>
+				<input id="searchInput" placeholder="Search tasks..." />
+			</div>
+			<div class="filters-row">
+				<select id="filterStatus">
+					<option value="all">All Status</option>
+					<option value="pending">Pending</option>
+					<option value="completed">Completed</option>
+				</select>
+				<select id="filterPriority">
+					<option value="all">All Priority</option>
+					<option value="low">Low</option>
+					<option value="medium">Medium</option>
+					<option value="high">High</option>
+				</select>
+				<select id="sortBy">
+					<option value="createdAt">Creation Date</option>
+					<option value="dueDate">Due Date</option>
+					<option value="priority">Priority</option>
+				</select>
+				<button id="clearCompleted" class="ghost-btn">Clear Completed</button>
+			</div>
+		</section>
+
+		<section class="tasks-section">
+			<div class="section-heading">
+				<h2>Your Tasks</h2>
+				<span id="taskCounters" class="count-pill">0</span>
+			</div>
+			<div id="tasksContainer" class="tasks-grid"></div>
+			<div id="emptyState" class="empty" hidden>
+				<div class="empty-art">◌</div>
+				<p>No tasks yet — add your first task to get started.</p>
+			</div>
+		</section>
+	</main>
+
+	<div id="taskModal" class="modal" aria-hidden="true">
+		<div class="modal-content" role="dialog" aria-modal="true">
+			<h2 id="modalTitle">Add Task</h2>
+			<form id="taskForm">
+				<input type="hidden" id="taskId">
+				<label>Title <span class="required">*</span>
+					<input id="title" required maxlength="120" placeholder="Write task title..." />
+				</label>
+				<label>Description
+					<textarea id="description" rows="3" placeholder="Optional task details..."></textarea>
+				</label>
+				<label>Due date
+					<input id="dueDate" type="date" />
+				</label>
+				<label>Priority
+					<select id="priority">
+						<option value="low">Low</option>
+						<option value="medium" selected>Medium</option>
+						<option value="high">High</option>
+					</select>
+				</label>
+				<div class="modal-actions">
+					<button type="button" id="cancelBtn" class="ghost-btn">Cancel</button>
+					<button type="submit" class="primary">Save Task</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div id="toastContainer" class="toasts" aria-live="polite"></div>
+
+	<script src="js/app.js?v=3" type="module"></script>
+</body>
+</html>
+
