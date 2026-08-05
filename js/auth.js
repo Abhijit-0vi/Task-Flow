@@ -99,6 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
   checkExistingSession();
   setupPasswordToggles();
 
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) footerYear.textContent = new Date().getFullYear();
+
   document.querySelectorAll('.auth-tab').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });

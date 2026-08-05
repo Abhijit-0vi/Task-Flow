@@ -477,4 +477,8 @@ const App = (()=>{
   return {init};
 })();
 
-document.addEventListener('DOMContentLoaded', ()=>{App.init();});
+document.addEventListener('DOMContentLoaded', ()=>{
+  App.init();
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) footerYear.textContent = new Date().getFullYear();
+});
