@@ -196,6 +196,7 @@ const App = (()=>{
       logoutBtn: qs('#logoutBtn'),
       tasksContainer: qs('#tasksContainer'),
       emptyState: qs('#emptyState'),
+      emptyAddTaskBtn: qs('#emptyAddTaskBtn'),
       addTaskBtn: qs('#addTaskBtn'),
       taskTotal: qs('#taskTotal'),
       progressFill: qs('#progressFill'),
@@ -225,11 +226,13 @@ const App = (()=>{
     }
 
     // load
+    showSkeletons();
     tasks = (await Storage.fetch()).map(t => new Task(t));
 
     // attach events
     elements.logoutBtn.addEventListener('click', handleLogout);
     elements.addTaskBtn.addEventListener('click', ()=>openModal());
+    elements.emptyAddTaskBtn.addEventListener('click', ()=>openModal());
     elements.cancelBtn.addEventListener('click', closeModal);
     elements.taskForm.addEventListener('submit', handleSubmit);
     elements.filterStatus.addEventListener('change', e=>{state.filterStatus=e.target.value; render();});
@@ -246,6 +249,7 @@ const App = (()=>{
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
+    syncThemeIcon();
 
     render();
   }
@@ -455,6 +459,26 @@ const App = (()=>{
   }
 
   // theme
+  function showSkeletons(){
+    elements.emptyState.hidden = true;
+    elements.tasksContainer.innerHTML = Array.from({length: 3}).map(()=>`
+      <div class="task-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-line skeleton-desc"></div>
+        <div class="skeleton-line skeleton-desc" style="width:70%"></div>
+        <div class="skeleton-chip"></div>
+      </div>
+    `).join('');
+  }
+
+  function syncThemeIcon(){
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const sun = elements.darkToggle.querySelector('.icon-sun');
+    const moon = elements.darkToggle.querySelector('.icon-moon');
+    sun.hidden = isLight;
+    moon.hidden = !isLight;
+  }
+
   function toggleTheme(){
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     if (isLight) {
@@ -464,6 +488,7 @@ const App = (()=>{
       document.documentElement.setAttribute('data-theme', 'light');
       localStorage.setItem(THEME_KEY, 'light');
     }
+    syncThemeIcon();
   }
 
   // utilities

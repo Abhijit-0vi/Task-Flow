@@ -1,3 +1,15 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/api/db.php';
+
+// Server-side check: if there's no valid session, redirect before any
+// HTML is sent, so the task board never flashes on screen for a
+// logged-out visitor.
+if (current_user_id() === null) {
+    header('Location: login.html');
+    exit;
+}
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,7 +19,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css?v=4">
+	<link rel="stylesheet" href="css/style.css?v=5">
 	<link rel="stylesheet" href="css/auth.css?v=2">
 </head>
 <body>
@@ -19,21 +31,24 @@
 			</div>
 			<div class="controls">
 				<span id="userChip" class="user-chip" hidden>Hi, <strong id="userName"></strong></span>
-				<button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">☼</button>
+				<button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">
+					<svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.55 1.55M17.55 17.55 19.1 19.1M3 12h2.2M18.8 12H21M4.9 19.1l1.55-1.55M17.55 6.45 19.1 4.9"/></svg>
+					<svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" hidden><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+				</button>
 				<button id="addTaskBtn" class="primary">＋ New Task</button>
 				<button id="logoutBtn" class="ghost-btn">Log Out</button>
 			</div>
 		</header>
 
 		<section class="dashboard-grid">
-			<div class="card metric-card">
+			<div class="metric-card">
 				<p class="card-label">Task Overview</p>
 				<div class="metric-row">
 					<span id="taskTotal" class="metric-value">0</span>
 					<span class="metric-caption">Total Tasks</span>
 				</div>
 			</div>
-			<div class="card progress-card">
+			<div class="progress-card">
 				<p class="card-label">Completion Rate</p>
 				<div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
 				<p id="progressText" class="progress-text">You've completed <strong>0%</strong> of your tasks.</p>
@@ -69,12 +84,15 @@
 		<section class="tasks-section">
 			<div class="section-heading">
 				<h2>Your Tasks</h2>
-				<span id="taskCounters" class="count-pill">0</span>
+				<span id="taskCounters" class="task-counters">0 total</span>
 			</div>
 			<div id="tasksContainer" class="tasks-grid"></div>
 			<div id="emptyState" class="empty" hidden>
-				<div class="empty-art">◌</div>
-				<p>No tasks yet — add your first task to get started.</p>
+				<div class="empty-art">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28"><path d="M9 11.5 11 13.5 15.5 9"/><rect x="3.5" y="4.5" width="17" height="16" rx="4"/></svg>
+				</div>
+				<p>No tasks yet — add your first one to get started.</p>
+				<button type="button" class="ghost-btn empty-cta" id="emptyAddTaskBtn">+ Add a task</button>
 			</div>
 		</section>
 	</main>

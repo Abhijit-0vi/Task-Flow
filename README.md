@@ -29,7 +29,7 @@ You can't reach the task board without creating an account first.
 ## Frontend files
 
 - `login.html` / `js/auth.js` / `css/auth.css` — sign in / create account page
-- `index.html` / `js/app.js` / `css/style.css` — the task board itself, redirects to `login.html` if not signed in
+- `index.php` / `js/app.js` / `css/style.css` — the task board itself; the PHP guard at the top redirects to `login.html` server-side if there's no valid session, before any HTML is sent
 
 ## Features
 

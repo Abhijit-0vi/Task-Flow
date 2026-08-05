@@ -29,7 +29,7 @@ async function checkExistingSession() {
     const res = await fetch(`${API_BASE}/auth.php?action=me`);
     const data = await res.json();
     if (data.authenticated) {
-      window.location.href = 'index.html';
+      window.location.href = 'index.php';
     }
   } catch (e) {
     // If the check fails, just let the user log in normally.
@@ -53,7 +53,7 @@ async function handleLogin(e) {
       showError(data.error || 'Login failed');
       return;
     }
-    window.location.href = 'index.html';
+    window.location.href = 'index.php';
   } catch (e) {
     showError('Could not reach the server. Please try again.');
   }
@@ -77,7 +77,7 @@ async function handleRegister(e) {
       showError(data.error || 'Registration failed');
       return;
     }
-    window.location.href = 'index.html';
+    window.location.href = 'index.php';
   } catch (e) {
     showError('Could not reach the server. Please try again.');
   }
